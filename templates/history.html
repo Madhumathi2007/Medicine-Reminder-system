@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medicine History</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>💊 Medicine Reminder System</h1>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/add">Add Medicine</a>
+        <a href="/history">History</a>
+    </nav>
+</header>
+
+<main>
+
+    <h2>Completed Medicine History</h2>
+
+    <div class="medicine-list">
+
+        {% for medicine in medicines %}
+
+        <div class="medicine-card">
+
+            <h3>💊 {{ medicine.medicine_name }}</h3>
+
+            <p>Dosage: {{ medicine.dosage }}</p>
+
+            <p>Scheduled:
+                {{ medicine.scheduled_at.replace('T', ' ') }}
+            </p>
+
+            <p>Completed:
+                {{ medicine.taken_at }}
+            </p>
+
+            <p class="completed-status">✓ Completed</p>
+
+        </div>
+
+        {% else %}
+
+        <p>No completed reminders yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</main>
+
+</body>
+</html>

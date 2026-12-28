@@ -1,0 +1,176 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #10213d;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #00c8ff;
+}
+
+main {
+    width: 90%;
+    max-width: 1000px;
+    margin: 35px auto;
+}
+
+main h2 {
+    margin-bottom: 15px;
+}
+
+main > p {
+    margin-bottom: 25px;
+    color: #cccccc;
+}
+
+.stats {
+    display: flex;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    background: #10213d;
+    padding: 25px;
+    border-radius: 12px;
+    flex: 1;
+    text-align: center;
+}
+
+.stat-card h3 {
+    color: #00c8ff;
+    font-size: 30px;
+}
+
+.medicine-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.medicine-card {
+    background: #10213d;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.medicine-card h3 {
+    margin-bottom: 15px;
+    color: #00c8ff;
+}
+
+.medicine-card p {
+    margin: 10px 0;
+}
+
+.status {
+    color: orange;
+}
+
+.completed-status {
+    color: #00ff99;
+    font-weight: bold;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.complete-btn {
+    background: #00b879;
+    color: white;
+}
+
+.delete-btn {
+    background: #d62828;
+    color: white;
+}
+
+.notification-btn {
+    background: #007bff;
+    color: white;
+    max-width: 300px;
+    margin-top: 30px;
+}
+
+.form-container {
+    background: #10213d;
+    max-width: 500px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.form-container label {
+    display: block;
+    margin-top: 20px;
+}
+
+.form-container input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 6px;
+    border: none;
+}
+
+.form-container button {
+    background: #007bff;
+    color: white;
+    margin-top: 25px;
+}
+
+.message {
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 6px;
+}
+
+.success {
+    background: #075c3b;
+}
+
+.error {
+    background: #8b2020;
+}
+
+@media (max-width: 600px) {
+    .stats {
+        flex-direction: column;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medicine Reminder System</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>💊 Medicine Reminder System</h1>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/add">Add Medicine</a>
+        <a href="/history">History</a>
+    </nav>
+</header>
+
+<main>
+
+    <h2>My Medicine Dashboard</h2>
+    <p>Stay healthy. Never miss your medicine schedule!</p>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>{{ pending }}</h3>
+            <p>Pending Reminders</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ completed }}</h3>
+            <p>Completed Reminders</p>
+        </div>
+
+    </section>
+
+    <h2>Upcoming Medicine Reminders</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="message {{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="medicine-list">
+
+        {% for medicine in medicines %}
+
+        <div class="medicine-card"
+             data-id="{{ medicine.id }}"
+             data-time="{{ medicine.scheduled_at }}">
+
+            <h3>💊 {{ medicine.medicine_name }}</h3>
+
+            <p><strong>Dosage:</strong> {{ medicine.dosage }}</p>
+
+            <p>
+                <strong>Scheduled:</strong>
+                {{ medicine.scheduled_at.replace('T', ' ') }}
+            </p>
+
+            <p class="status">Pending</p>
+
+            <form action="{{ url_for('complete_medicine', medicine_id=medicine.id) }}"
+                  method="POST">
+
+                <button type="submit" class="complete-btn">
+                    Mark as Taken
+                </button>
+
+            </form>
+
+            <form action="{{ url_for('delete_medicine', medicine_id=medicine.id) }}"
+                  method="POST"
+                  onsubmit="return confirm('Delete this reminder?')">
+
+                <button type="submit" class="delete-btn">
+                    Delete
+                </button>
+
+            </form>
+
+        </div>
+
+        {% else %}
+
+        <p>No pending reminders. Add your first medicine!</p>
+
+        {% endfor %}
+
+    </div>
+
+    <button onclick="enableNotifications()" class="notification-btn">
+        Enable Browser Notifications
+    </button>
+
+</main>
+
+<script>
+
+function enableNotifications() {
+
+    if (!("Notification" in window)) {
+        alert("Your browser does not support notifications.");
+        return;
+    }
+
+    Notification.requestPermission().then(permission => {
+
+        if (permission === "granted") {
+            alert("Browser notifications enabled!");
+        } else {
+            alert("Please allow notifications in browser settings.");
+        }
+
+    });
+
+}
+
+function checkReminders() {
+
+    if (!("Notification" in window) ||
+        Notification.permission !== "granted") {
+        return;
+    }
+
+    const now = new Date();
+
+    document.querySelectorAll(".medicine-card").forEach(card => {
+
+        const scheduledTime = new Date(
+            card.dataset.time.replace(" ", "T")
+        );
+
+        const reminderKey = "medicine-reminded-" + card.dataset.id;
+
+        if (
+            scheduledTime <= now &&
+            !localStorage.getItem(reminderKey)
+        ) {
+
+            new Notification("Medicine Reminder 💊", {
+                body: "Time to take " +
+                      card.querySelector("h3").textContent
+            });
+
+            localStorage.setItem(reminderKey, "yes");
+
+        }
+
+    });
+
+}
+
+checkReminders();
+setInterval(checkReminders, 30000);
+
+</script>
+
+</body>
+</html>
