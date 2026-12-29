@@ -4,47 +4,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Medicine Form</title>
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <title>Add Medicine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
-<div class="form-container">
+<header>
+    <h2>💊 Medicine Reminder 3.0</h2>
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/add">Add Medicine</a>
+        <a href="/history">History</a>
+    </nav>
+</header>
 
-    <h1>{{ "Edit Medicine" if medicine else "Add Medicine" }}</h1>
+<main>
+    <div class="form-card">
+        <h1>Add New Medicine</h1>
 
-    <form method="POST">
+        <form method="POST">
+            <label>Medicine Name</label>
+            <input type="text" name="name" required
+                   placeholder="Enter medicine name">
 
-        <label>Medicine Name</label>
-        <input type="text"
-               name="medicine_name"
-               placeholder="Enter medicine name"
-               value="{{ medicine.medicine_name if medicine else '' }}"
-               required>
+            <label>Dosage</label>
+            <input type="text" name="dosage" required
+                   placeholder="Example: 1 tablet">
 
-        <label>Dosage</label>
-        <input type="text"
-               name="dosage"
-               placeholder="Example: 1 tablet"
-               value="{{ medicine.dosage if medicine else '' }}"
-               required>
+            <label>Instructions</label>
+            <textarea name="instructions"
+                      placeholder="Example: As prescribed"></textarea>
 
-        <label>Schedule Date and Time</label>
-        <input type="datetime-local"
-               name="scheduled_at"
-               value="{{ medicine.scheduled_at if medicine else '' }}"
-               required>
+            <label>Reminder Times</label>
 
-        <button type="submit">
-            {{ "Update Medicine" if medicine else "Save Medicine" }}
-        </button>
+            <div id="time-container">
+                <input type="time" name="times" required>
+            </div>
 
-    </form>
+            <button type="button" class="secondary"
+                    onclick="addTimeField()">+ Add Another Time</button>
 
-    <a href="{{ url_for('home') }}">Back to Dashboard</a>
+            <label>Start Date</label>
+            <input type="date" name="start_date" required>
 
-</div>
+            <label>End Date (Optional)</label>
+            <input type="date" name="end_date">
+
+            <button type="submit">Save Medicine</button>
+        </form>
+    </div>
+</main>
+
+<script>
+function addTimeField() {
+    const container = document.getElementById("time-container");
+
+    const input = document.createElement("input");
+    input.type = "time";
+    input.name = "times";
+    input.required = true;
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "Remove";
+    remove.className = "delete";
+    remove.onclick = function() {
+        input.remove();
+        remove.remove();
+    };
+
+    container.appendChild(input);
+    container.appendChild(remove);
+}
+</script>
 
 </body>
 </html>

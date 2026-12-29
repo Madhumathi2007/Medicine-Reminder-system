@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Medicine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h2>💊 Medicine Reminder 3.0</h2>
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/add">Add Medicine</a>
+        <a href="/history">History</a>
+    </nav>
+</header>
+
+<main>
+    <div class="form-card">
+        <h1>Edit Medicine</h1>
+
+        <form method="POST">
+            <label>Medicine Name</label>
+            <input type="text" name="name"
+                   value="{{ medicine.name }}" required>
+
+            <label>Dosage</label>
+            <input type="text" name="dosage"
+                   value="{{ medicine.dosage }}" required>
+
+            <label>Instructions</label>
+            <textarea name="instructions">{{ medicine.instructions or "" }}</textarea>
+
+            <label>Reminder Times</label>
+            <div id="time-container">
+                {% for time in times %}
+                    <div class="time-row">
+                        <input type="time" name="times"
+                               value="{{ time }}" required>
+                        <button type="button" class="delete"
+                                onclick="this.parentElement.remove()">
+                            Remove
+                        </button>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <button type="button" class="secondary"
+                    onclick="addTime()">+ Add Another Time</button>
+
+            <label>Start Date</label>
+            <input type="date" name="start_date"
+                   value="{{ medicine.start_date }}" required>
+
+            <label>End Date</label>
+            <input type="date" name="end_date"
+                   value="{{ medicine.end_date or '' }}">
+
+            <button type="submit">Update Medicine</button>
+        </form>
+    </div>
+</main>
+
+<script>
+function addTime() {
+    const row = document.createElement("div");
+    row.className = "time-row";
+
+    const input = document.createElement("input");
+    input.type = "time";
+    input.name = "times";
+    input.required = true;
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "Remove";
+    remove.className = "delete";
+    remove.onclick = () => row.remove();
+
+    row.append(input, remove);
+    document.getElementById("time-container").appendChild(row);
+}
+</script>
+
+</body>
+</html>

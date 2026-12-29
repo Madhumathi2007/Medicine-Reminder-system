@@ -5,16 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Medicine History</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
-<header class="navbar">
-    <h2>💊 Medicine Reminder 2.0</h2>
-
+<header>
+    <h2>💊 Medicine Reminder 3.0</h2>
     <nav>
         <a href="/">Dashboard</a>
         <a href="/add">Add Medicine</a>
@@ -22,41 +18,27 @@
     </nav>
 </header>
 
-<main class="container">
-
+<main>
     <h1>Medicine History</h1>
-    <p>Track your completed medicine reminders.</p>
+    <p>Review your recorded medicine doses.</p>
 
-    <form method="GET" class="search-form">
-        <input type="text"
-               name="search"
-               placeholder="Search medicine..."
-               value="{{ search }}">
+    <div class="history-card">
+        {% for record in records %}
+        <div class="history-row">
+            <div>
+                <h3>{{ record.name }}</h3>
+                <p>{{ record.dosage }}</p>
+                <p>{{ record.dose_date }} | {{ record.scheduled_time }}</p>
+            </div>
 
-        <button type="submit">Search</button>
-    </form>
-
-    {% for medicine in records %}
-
-    <div class="medicine-card">
-
-        <div>
-            <h3>{{ medicine.medicine_name }}</h3>
-            <p>Dosage: {{ medicine.dosage }}</p>
-            <p>Scheduled: {{ medicine.scheduled_at }}</p>
-            <p>Taken at: {{ medicine.taken_at }}</p>
+            <span class="status {{ record.status|lower }}">
+                {{ record.status }}
+            </span>
         </div>
-
-        <span class="completed-label">Completed ✓</span>
-
+        {% else %}
+            <p>No medicine history available.</p>
+        {% endfor %}
     </div>
-
-    {% else %}
-
-        <p class="empty">No completed records found.</p>
-
-    {% endfor %}
-
 </main>
 
 </body>

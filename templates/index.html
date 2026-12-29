@@ -4,18 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Medicine Reminder System 2.0</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <title>Medicine Reminder V3</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
-<header class="navbar">
-    <h2>💊 Medicine Reminder 2.0</h2>
-
+<header>
+    <h2>💊 Medicine Reminder 3.0</h2>
     <nav>
         <a href="/">Dashboard</a>
         <a href="/add">Add Medicine</a>
@@ -23,112 +18,95 @@
     </nav>
 </header>
 
-<main class="container">
+<main>
+    <h1>My Medicine Dashboard</h1>
+    <p>Manage your medicine schedule and track your daily progress.</p>
 
-    <h1>My Health Dashboard</h1>
-    <p>Manage your medicine schedules easily.</p>
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
 
-    <div class="stats">
-
-        <div class="stat-card">
-            <h3>Total Medicines</h3>
+    <section class="stats">
+        <div class="card">
+            <h3>Total Doses</h3>
             <h2>{{ total }}</h2>
         </div>
-
-        <div class="stat-card">
+        <div class="card">
+            <h3>Taken</h3>
+            <h2>{{ taken }}</h2>
+        </div>
+        <div class="card">
             <h3>Pending</h3>
             <h2>{{ pending }}</h2>
         </div>
+        <div class="card">
+            <h3>Missed</h3>
+            <h2>{{ missed }}</h2>
+        </div>
+    </section>
 
-        <div class="stat-card">
-            <h3>Completed</h3>
-            <h2>{{ completed }}</h2>
+    <section class="progress-card">
+        <h3>Today's Completion</h3>
+        <h2>{{ progress }}%</h2>
+        <div class="progress">
+            <div style="width: {{ progress }}%"></div>
+        </div>
+    </section>
+
+    <section class="medicine-section">
+        <div class="section-heading">
+            <h2>Today's Medicine Schedule</h2>
+            <button onclick="enableNotifications()">
+                Enable Notifications
+            </button>
         </div>
 
-        <div class="stat-card">
-            <h3>Completion Rate</h3>
-            <h2>{{ percentage }}%</h2>
+        <form method="GET" action="/" class="search">
+            <input type="text" name="search"
+                   placeholder="Search medicine..."
+                   value="{{ search }}">
+            <button type="submit">Search</button>
+        </form>
+
+        {% for dose in doses %}
+        <div class="medicine-card">
+            <div>
+                <h3>{{ dose.name }}</h3>
+                <p>Dosage: {{ dose.dosage }}</p>
+                <p>Time: {{ dose.time }}</p>
+                <p>{{ dose.instructions or "No additional instructions" }}</p>
+                <span class="status {{ dose.status|lower }}">
+                    {{ dose.status }}
+                </span>
+            </div>
+
+            <div class="actions">
+                {% if dose.status == "Pending" %}
+                    <button onclick="updateStatus(
+                        {{ dose.id }}, '{{ dose.time }}', 'Taken'
+                    )">Taken</button>
+
+                    <button class="missed" onclick="updateStatus(
+                        {{ dose.id }}, '{{ dose.time }}', 'Missed'
+                    )">Missed</button>
+                {% endif %}
+
+                <a href="/edit/{{ dose.id }}">Edit</a>
+
+                <form method="POST" action="/delete/{{ dose.id }}"
+                      onsubmit="return confirm('Delete this medicine?')">
+                    <button class="delete" type="submit">Delete</button>
+                </form>
+            </div>
         </div>
-
-    </div>
-
-    <div class="section-heading">
-        <h2>Upcoming Reminders</h2>
-        <a class="add-button" href="/add">+ Add Medicine</a>
-    </div>
-
-    {% with messages = get_flashed_messages() %}
-        {% if messages %}
-            {% for message in messages %}
-                <p class="message">{{ message }}</p>
-            {% endfor %}
-        {% endif %}
-    {% endwith %}
-
-    {% for medicine in medicines %}
-
-    <div class="medicine-card">
-
-        <div>
-            <h3>{{ medicine.medicine_name }}</h3>
-            <p>Dosage: {{ medicine.dosage }}</p>
-
-            <p>Scheduled:
-                {{ medicine.scheduled_at }}
-            </p>
-
-            {% if medicine.snoozed_until %}
-                <p class="snooze-label">
-                    Snoozed until: {{ medicine.snoozed_until }}
-                </p>
-            {% endif %}
-        </div>
-
-        <div class="actions">
-
-            <form method="POST"
-                  action="/complete/{{ medicine.id }}">
-                <button class="complete-button">
-                    Mark Taken
-                </button>
-            </form>
-
-            <form method="POST"
-                  action="/snooze/{{ medicine.id }}">
-                <button class="snooze-button">
-                    Snooze 10 min
-                </button>
-            </form>
-
-            <a class="edit-button"
-               href="/edit/{{ medicine.id }}">
-                Edit
-            </a>
-
-            <form method="POST"
-                  action="/delete/{{ medicine.id }}"
-                  onsubmit="return confirm('Delete this medicine?')">
-                <button class="delete-button">
-                    Delete
-                </button>
-            </form>
-
-        </div>
-
-    </div>
-
-    {% else %}
-
-        <p class="empty">No pending medicines. Add a reminder!</p>
-
-    {% endfor %}
-
+        {% else %}
+            <p class="empty">No medicines scheduled for today.</p>
+        {% endfor %}
+    </section>
 </main>
-<button onclick="enableNotifications()">
-    Enable Notifications 🔔
-</button>
 
 <script src="{{ url_for('static', filename='script.js') }}"></script>
-
 </body>
 </html>
