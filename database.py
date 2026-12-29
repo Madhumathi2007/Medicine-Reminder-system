@@ -1,3 +1,4 @@
+
 import sqlite3
 
 DATABASE = "medicines.db"
@@ -19,9 +20,23 @@ def create_database():
             dosage TEXT NOT NULL,
             scheduled_at TEXT NOT NULL,
             status TEXT DEFAULT 'Pending',
-            taken_at TEXT
+            taken_at TEXT,
+            snoozed_until TEXT
         )
     """)
+
+    # Upgrade an existing Version 1 database safely
+    columns = [
+        row["name"]
+        for row in conn.execute(
+            "PRAGMA table_info(medicines)"
+        ).fetchall()
+    ]
+
+    if "snoozed_until" not in columns:
+        conn.execute(
+            "ALTER TABLE medicines ADD COLUMN snoozed_until TEXT"
+        )
 
     conn.commit()
     conn.close()

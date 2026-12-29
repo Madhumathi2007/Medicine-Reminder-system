@@ -1,74 +1,50 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Add Medicine</title>
-
+    <title>Medicine Form</title>
     <link rel="stylesheet"
-    href="{{ url_for('static', filename='style.css') }}">
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
-<header>
-    <h1>💊 Medicine Reminder System</h1>
+<div class="form-container">
 
-    <nav>
-        <a href="/">Dashboard</a>
-        <a href="/add">Add Medicine</a>
-        <a href="/history">History</a>
-    </nav>
-</header>
+    <h1>{{ "Edit Medicine" if medicine else "Add Medicine" }}</h1>
 
-<main>
+    <form method="POST">
 
-    <div class="form-container">
+        <label>Medicine Name</label>
+        <input type="text"
+               name="medicine_name"
+               placeholder="Enter medicine name"
+               value="{{ medicine.medicine_name if medicine else '' }}"
+               required>
 
-        <h2>Add New Medicine</h2>
+        <label>Dosage</label>
+        <input type="text"
+               name="dosage"
+               placeholder="Example: 1 tablet"
+               value="{{ medicine.dosage if medicine else '' }}"
+               required>
 
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% for category, message in messages %}
-                <p class="message {{ category }}">{{ message }}</p>
-            {% endfor %}
-        {% endwith %}
+        <label>Schedule Date and Time</label>
+        <input type="datetime-local"
+               name="scheduled_at"
+               value="{{ medicine.scheduled_at if medicine else '' }}"
+               required>
 
-        <form method="POST">
+        <button type="submit">
+            {{ "Update Medicine" if medicine else "Save Medicine" }}
+        </button>
 
-            <label>Medicine Name</label>
+    </form>
 
-            <input
-                type="text"
-                name="medicine_name"
-                placeholder="Enter medicine name"
-                required
-            >
+    <a href="{{ url_for('home') }}">Back to Dashboard</a>
 
-            <label>Dosage</label>
-
-            <input
-                type="text"
-                name="dosage"
-                placeholder="Example: 1 tablet"
-                required
-            >
-
-            <label>Schedule Date and Time</label>
-
-            <input
-                type="datetime-local"
-                name="scheduled_at"
-                required
-            >
-
-            <button type="submit">Save Reminder</button>
-
-        </form>
-
-    </div>
-
-</main>
+</div>
 
 </body>
 </html>

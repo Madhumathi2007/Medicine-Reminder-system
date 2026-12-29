@@ -1,19 +1,19 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Medicine History</title>
 
     <link rel="stylesheet"
-    href="{{ url_for('static', filename='style.css') }}">
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-<header>
-    <h1>💊 Medicine Reminder System</h1>
+<header class="navbar">
+    <h2>💊 Medicine Reminder 2.0</h2>
 
     <nav>
         <a href="/">Dashboard</a>
@@ -22,39 +22,40 @@
     </nav>
 </header>
 
-<main>
+<main class="container">
 
-    <h2>Completed Medicine History</h2>
+    <h1>Medicine History</h1>
+    <p>Track your completed medicine reminders.</p>
 
-    <div class="medicine-list">
+    <form method="GET" class="search-form">
+        <input type="text"
+               name="search"
+               placeholder="Search medicine..."
+               value="{{ search }}">
 
-        {% for medicine in medicines %}
+        <button type="submit">Search</button>
+    </form>
 
-        <div class="medicine-card">
+    {% for medicine in records %}
 
-            <h3>💊 {{ medicine.medicine_name }}</h3>
+    <div class="medicine-card">
 
+        <div>
+            <h3>{{ medicine.medicine_name }}</h3>
             <p>Dosage: {{ medicine.dosage }}</p>
-
-            <p>Scheduled:
-                {{ medicine.scheduled_at.replace('T', ' ') }}
-            </p>
-
-            <p>Completed:
-                {{ medicine.taken_at }}
-            </p>
-
-            <p class="completed-status">✓ Completed</p>
-
+            <p>Scheduled: {{ medicine.scheduled_at }}</p>
+            <p>Taken at: {{ medicine.taken_at }}</p>
         </div>
 
-        {% else %}
-
-        <p>No completed reminders yet.</p>
-
-        {% endfor %}
+        <span class="completed-label">Completed ✓</span>
 
     </div>
+
+    {% else %}
+
+        <p class="empty">No completed records found.</p>
+
+    {% endfor %}
 
 </main>
 
